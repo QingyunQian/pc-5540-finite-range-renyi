@@ -1,0 +1,57 @@
+
+==============================================================================
+SUITE 1: Theorem 1 (Upper Bound) — Exact Finite-Range Free-Fermion Estimates
+==============================================================================
+  [PASS] 1.1 Exact covariance path sum identity verified to < 1e-50.
+  [PASS] 1.2 Random time-dependent Majorana Hamiltonians (R=1,2,3, large on-site terms):
+             exact sinh Hermitian-part identity, propagator decay, and covariance decay verified.
+  [PASS] 1.3 Elementary constants verified (inf log(e + x/(2*sqrt(e)))/log(e+x) = 0.6877 > 1/2).
+  [PASS] 1.4 Theorem 1 closed-form UB uniformly <= 8.09 * [t + 1/(alpha*log(e+1/(alpha*(1+t))))]
+             and decays to 0 as t->0+ (at alpha=0.25: t=1e-4 -> 6.510e-02, t=1e-8 -> 5.781e-04).
+
+==============================================================================
+SUITE 2: Theorem 1 (Lower Bound) — Cauchy-Binet/RSK, Parseval-Holder & Finite L
+==============================================================================
+  [PASS] 2.1 Exact Cauchy-Binet Schur identity (rel err < 1e-18) & hook-length monotonicity verified.
+  [PASS] 2.2 AM-GM H(k^k) <= k^(k^2) & det(B_k(1/2)) >= (2-e^(1/4))*(2k)^(-k^2) verified for k=1..20.
+  [PASS] 2.3 Exact h_alpha(p) >= (log(2)/2)*p^alpha (p<=1/4, alpha<=1/2) & h_1(p) >= (4*log 2)*p(1-p) verified.
+  [PASS] 2.4 Uniform Rail 2 LB >= 0.07447/(alpha*log(e+1/alpha)) > (1/50)/(alpha*log(e+1/alpha)) for ALL alpha in (0,1/2).
+    t=1.0, L=39: Néel C_xy err=2.22e-16, S1=0.5068 >= LB=0.3466 | DW det_4 rel err=1.22e-13
+    t=4.0, L=51: Néel C_xy err=6.66e-16, S1=1.8506 >= LB=1.5843 | DW det_4 rel err=7.40e-14
+  [PASS] 2.5 Exact Néel C_xy(t) formula (<1e-13), Parseval-Holder LB, and finite-L DW transfer verified.
+
+==============================================================================
+SUITE 3: Theorem 2 — Static Poisson Cut-Count, Total-Degree Lemma & All-Regime Cutoffs
+==============================================================================
+  [PASS] 3.1 Elementary Poisson-inversion lemma verified across all (A, B) regimes.
+  [PASS] 3.2 Total-degree binomial tail & direct matrix factorization verified (N=6 err = 9.31e-10, exact term count = binom(N+s,s)*R^s).
+  [PASS] 3.3 All 3 static regimes verified on (t, alpha) grid (alpha = 1e-2..1e-4):
+             fixed/small-alpha O(1/alpha) [LOG-FREE], crossover O((1/alpha)*log(1/alpha)), long-time O(t*log(1/alpha)).
+
+==============================================================================
+SUITE 4: Theorem 3 — Driven Finite-Range Log Cancellation & All-Regime Cutoffs
+==============================================================================
+  [PASS] 4.1 All 3 driven regimes verified on (t, alpha) grid:
+             fixed/small-alpha O(1/alpha^2) [LOG-FREE], crossover O((1/alpha^2)*log(1/alpha)), long-time O((t/alpha)*log(t/alpha)).
+
+==============================================================================
+SUITE 5: Theorem 4 — Full-State Simulation, Local-Projection Bound & Analytic Envelopes
+==============================================================================
+  [PASS] 5.1 Full-state sim b=1 (dim 6x6): T_b=0.50110<1 | a=1.2080e-05>=1.0872e-05 | err=6.18e-17<=0.222 | Weyl & E_alpha LB PASS.
+  [PASS] 5.1 Full-state sim b=2 (dim 18x18): T_b=0.50000<1 | a=2.2708e-14>=2.0437e-14 | err=5.04e-16<=0.222 | Weyl & E_alpha LB PASS.
+  [PASS] 5.2 Analytic envelopes verified for b=1..500: -log(a_b^2) <= 8b^2 + 85 (norm<=1) and <= 8b^2 + 130 (norm<=1/2).
+  [PASS] 5.3 Uniform fixed-time driven LB (d_0=6, R=1, norm<=1, t=1): E_alpha(1) >= 0.01152/alpha (> 1/(100*alpha)) for alpha <= 1/700.
+  [PASS] 5.4 Combined two-rail driven LB (d_0=12, R=1, norm<=1): E_alpha(t) >= (1/4100)*(t + 1/alpha) for ALL t>=1, 0<alpha<1/2.
+
+==============================================================================
+SUITE 6: High-Precision Free-Fermion Domain-Wall Benchmarks & Unconditional Separation
+==============================================================================
+    alpha=0.100: E_alpha^DW(1/2) =     1.2442 | ratio to 1/(alpha*log(e+1/alpha)) = 0.3164
+    alpha=0.050: E_alpha^DW(1/2) =     1.9018 | ratio to 1/(alpha*log(e+1/alpha)) = 0.2970
+    alpha=0.020: E_alpha^DW(1/2) =     3.5734 | ratio to 1/(alpha*log(e+1/alpha)) = 0.2834
+    alpha=0.010: E_alpha^DW(1/2) =     5.9824 | ratio to 1/(alpha*log(e+1/alpha)) = 0.2771
+    alpha=0.005: E_alpha^DW(1/2) =    10.1805 | ratio to 1/(alpha*log(e+1/alpha)) = 0.2704
+  [PASS] 6.1 240-digit Hankel spectrum (resolving p_j down to 1e-400) confirms sharp Theta(1/(alpha*log(e+1/alpha))),
+             certifying an unconditional Omega(log(1/alpha)) separation vs Theorem 4 (Omega(1/alpha)) at fixed t = 1.
+
+ALL 6 VERIFICATION SUITES PASSED WITH ZERO ERRORS!
