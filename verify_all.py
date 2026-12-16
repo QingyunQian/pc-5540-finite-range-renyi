@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
 Independent high-precision verification suite for PC-5540:
-"Sharp Joint (t, alpha) Rényi Entanglement Scaling for Strictly Finite-Range 1D Quantum Chains"
+"Bounds on finite-range 1D Rényi entanglement and two matching Gaussian regimes"
 
 Suites:
   Suite 1: Theorem 1 (Upper Bound) — Exact Combes-Thomas/Gronwall skew-Hermitian
            propagation on random time-dependent finite-range Majorana Hamiltonians,
-           exact path-sum identity, elementary inequalities, and uniform Rényi bound
+           exact path-sum identity, elementary inequalities, and sampled Rényi estimates
            across both t >= 1 and short-time t in (0, 1).
   Suite 2: Theorem 1 (Lower Bound) — Exact Cauchy-Binet Schur expansion of Bessel-Hankel
            determinants, hook-length monotonicity, RSK identity, 1-line AM-GM superfactorial
@@ -21,8 +21,8 @@ Suites:
            exact unitary simulation (b = 1, 2) checking local-projection Weyl inequality and
            exact E_alpha lower bound, plus 60-digit analytic envelopes (b = 1..500) for both
            full-norm (<= 1, d_0 = 6) and half-norm (<= 1/2, combined d_0 = 12) protocols.
-  Suite 6: 80-digit Free-Fermion Domain-Wall Benchmarks & Unconditional Omega(log(1/alpha))
-           Separation between Interacting Driven FR and Free-Fermion FR chains at fixed t = 1.
+  Suite 6: Free-Fermion Domain-Wall Benchmarks and fixed-time separation
+           for the Gaussian product-input comparison in Corollary 6.1.
 """
 
 import math
@@ -146,7 +146,7 @@ for R in [1, 2, 3, 5, 10]:
 c_log = 1.0 / (2.0 * math.sqrt(math.e))
 min_log_ratio = min(math.log(math.e + c_log * x) / math.log(math.e + x) for x in [0.0] + list(np.logspace(-4, 12, 500)))
 assert min_log_ratio > 0.5 and 2 * math.e * c_log >= 1.0
-print(f"  [PASS] 1.3 Elementary constants verified (inf log(e + x/(2*sqrt(e)))/log(e+x) = {min_log_ratio:.4f} > 1/2).")
+print(f"  [PASS] 1.3 Minimum log ratio on test grid = {min_log_ratio:.4f} > 1/2.")
 
 # Check closed-form Theorem 1 upper bound across both t >= 1 and short-time t in (0, 1)
 def thm1_rigorous_ub(t, alpha, R=1, g_off=1, rf=1):
@@ -172,12 +172,22 @@ for t in [1, 5, 25, 100]:
         val = thm1_rigorous_ub(t, alpha)
         target = mp.mpf(t) + 1 / (alpha * mp.log(mp.e + 1 / (alpha * (1 + t))))
         ratios_t1.append(float(val / target))
-assert max(ratios_t1) < 25.0
+assert len(ratios_t1) == 16 and max(ratios_t1) < 25.0
+# Regression from Physics Commons review #1204. Only the analytic
+# envelope, not the entropy, violates the old sampled value.
+t0, a0 = mp.mpf(1000), mp.mpf("0.25")
+den0 = t0 + 1 / (a0 * mp.log(mp.e + 1 / (a0 * (1 + t0))))
+u0 = int(mp.ceil(mp.exp(mp.mpf("2.5")) * t0 +
+                 3 / (2*a0*mp.log(mp.e + 1 / (2*mp.sqrt(mp.e)*a0*t0)))))
+head0 = (u0 - 1) * mp.log(2) / den0
+assert u0 == 12189 and head0 > mp.mpf("8.4144")
+assert thm1_rigorous_ub(t0, a0) >= head0 * den0
 # Short-time decay check
 st_vals = [float(thm1_rigorous_ub(t, mp.mpf('0.25'))) for t in [1e-4, 1e-6, 1e-8]]
 assert st_vals[0] > st_vals[1] > st_vals[2] and st_vals[2] < 1e-2
-print(f"  [PASS] 1.4 Theorem 1 closed-form UB uniformly <= {max(ratios_t1):.2f} * [t + 1/(alpha*log(e+1/(alpha*(1+t))))]")
-print(f"             and decays to 0 as t->0+ (at alpha=0.25: t=1e-4 -> {st_vals[0]:.3e}, t=1e-8 -> {st_vals[2]:.3e}).")
+print(f"  [PASS] 1.4 Sample maximum of envelope/target on 16 points = {max(ratios_t1):.5f} (<25).")
+print(f"             Review point t=1000, alpha=1/4: u*={u0}, head/target={float(head0):.6f}.")
+print(f"             Short-time samples decrease (at alpha=0.25: t=1e-4 -> {st_vals[0]:.3e}, t=1e-8 -> {st_vals[2]:.3e}).")
 
 # ============================================================================
 # SUITE 2: Theorem 1 (Lower Bound) — Exact Identities & Finite-Chain Convergence
@@ -639,12 +649,14 @@ assert min_scaled_half > mp.mpf('0.01')
 assert mp.log(2) / 2800 > mp.mpf(1) / 4100
 print(f"  [PASS] 5.2 Analytic envelopes verified for b=1..500: -log(a_b^2) <= 8b^2 + 85 (norm<=1) and <= 8b^2 + 130 (norm<=1/2).")
 print(f"  [PASS] 5.3 Uniform fixed-time driven LB (d_0=6, R=1, norm<=1, t=1): E_alpha(1) >= {float(min_scaled_full):.5f}/alpha (> 1/(100*alpha)) for alpha <= 1/700.")
-print(f"  [PASS] 5.4 Combined two-rail driven LB (d_0=12, R=1, norm<=1): E_alpha(t) >= (1/4100)*(t + 1/alpha) for ALL t>=1, 0<alpha<1/2.")
+site_load = 2 * 0.5 + 0.5
+assert site_load == 1.5
+print("  [PASS] 5.4 Two-rail constants (d_0=12, R=1, bond norm<=1, site load<=3/2), coefficient 1/4100.")
 
 # ============================================================================
 # SUITE 6: 80-Digit Free-Fermion Benchmarks & Separation Check
 # ============================================================================
-banner("SUITE 6: High-Precision Free-Fermion Domain-Wall Benchmarks & Unconditional Separation")
+banner("SUITE 6: High-Precision Gaussian Domain-Wall Benchmarks")
 mp.mp.dps = 240  # resolve eigenvalues down to ~1e-220 (needed for e^{-2/alpha} at alpha=0.005)
 t_bm = mp.mpf('0.5')  # 2*J2*t = 1
 M_bm = 55
@@ -664,6 +676,6 @@ for alpha_f in [0.1, 0.05, 0.02, 0.01, 0.005]:
     print(f"    alpha={alpha_f:5.3f}: E_alpha^DW(1/2) = {float(E_dw):10.4f} | ratio to 1/(alpha*log(e+1/alpha)) = {ratio:.4f}")
     assert 0.25 < ratio < 2.0
 
-print("  [PASS] 6.1 240-digit Hankel spectrum (resolving p_j down to 1e-400) confirms sharp Theta(1/(alpha*log(e+1/alpha))),")
-print("             certifying an unconditional Omega(log(1/alpha)) separation vs Theorem 4 (Omega(1/alpha)) at fixed t = 1.")
+print("  [PASS] 6.1 Sampled Hankel spectra agree with the fixed-time domain-wall estimates.")
+print("             The proof of separation for Gaussian product inputs is in Corollary 6.1.")
 print("\nALL 6 VERIFICATION SUITES PASSED WITH ZERO ERRORS!")

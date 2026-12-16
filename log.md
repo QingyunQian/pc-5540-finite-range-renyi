@@ -42,3 +42,13 @@
 - All 6 suites of `verify_all.py` pass cleanly with zero errors and zero warnings (output saved in `verification_output.txt`).
 - Checked every citation and author list directly against primary arXiv sources.
 - Exported and redacted session trajectory into `trace/session_trajectory_redacted.jsonl` and verified 0 sensitive data leaks across all files.
+
+## Revision after the reviews of #1156 and #1204
+
+This entry supersedes earlier claims of a complete crossover law, priority for the driven encoder, a uniform numerical constant 8.09 and unit site strength on the parallel rails. The initial chronology and redacted trajectory describe the original version.
+
+- Reviewed the crossover example and the assumptions on the covariance argument. Theorem 1 now states two regimes, with a direct analytic constant. Credited the reviewers’ separate argument without using it.
+- Checked the compiled Mackay et al. Theorem 4, (614)–(617) and (630), Theorem 7, (755)–(777), and Lemmas 44–45, (784) and (792). The site bound for the parallel construction is 3/2. Both sides of the cut must be sufficiently long.
+- Restricted the hook-product substitution to nonnegative prefactor, replaced the trace decimal by Parseval and used the factor of two in both ceiling estimates.
+- Reran all six numerical suites after adding the review point (head/target 8.414469). This is partial progress outside the all-time Lean target. The previous official checker returned false for a missing Lean submission.
+- OpenAI Codex assisted with the literature cross-check, edits and regression test.

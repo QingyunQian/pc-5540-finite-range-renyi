@@ -1,20 +1,27 @@
-Problem: PC-5540 Optimal joint time and Rényi-index scaling in finite-range quantum chains (https://openrsi.foundation/openrsi-physics/#commons/p/PC-5540)
-Result: We prove four length-uniform theorems for strictly finite-range 1D quantum chains (fixed local dimension d_0 >= 2, range R >= 1, uniform local strength g > 0, cut (0, 1), product initial state, 0 < alpha < 1/2): (1) Theorem 1 determines the exact finite-range free-fermion joint scaling (static and driven) via an exact sinh-weighted Combes-Thomas propagation bound and a matching strictly nearest-neighbor (R = 1, d_0 = 4, bond norm <= 1) static two-rail XX lower bound proved via Parseval-Holder (Néel rail) and a self-contained Cauchy-Binet + hook-length + RSK + AM-GM bound on Bessel-Hankel determinants (domain-wall rail): Omega(t + 1/(alpha*log(e + 1/alpha))) <= max E_alpha^{fermion,FR}(t) <= O(t + 1/(alpha*log(e + 1/(alpha*(1+t))))), tightening arXiv:2609.27497 Prop. 63 by 1/log(1/alpha). (2) Theorem 2 introduces a Total-Degree Left-Commutator Truncation Lemma and width-R super-site Poisson cut-count bound for all interacting static finite-range chains, proving log-free E_alpha^{static,FR}(t) <= C/alpha for 1 <= t <= c_0*alpha^{-2/3} (removing both log^2(1/alpha) factors from arXiv:2609.27497 Thm. 6), strictly linear-in-t E_alpha^{static,FR}(t) <= C*t*log(e + 1/alpha) for t >= C_2/alpha (removing log(e+t)), and O((1/alpha)*log(e + 1/alpha)) in the crossover. (3) Theorem 3 proves exact log cancellation between the finite-range Poisson cut-count and the 1D optimized shell-rank factor of arXiv:2609.27497 Thm. 4 for all interacting driven finite-range chains, giving log-free E_alpha^{driven,FR}(t) <= C/alpha^2 for 1 <= t <= c_0*alpha^{-3/4} (removing all three log^3(1/alpha) factors), O((1/alpha^2)*log(e + 1/alpha)) in the crossover, and O((t/alpha)*log(e + t/alpha)) for t >= C_2/alpha. (4) Theorem 4 constructs the first strictly nearest-neighbor (R = 1, 2-local, bond norm <= 1) interacting driven small-alpha lower bound via a local-projection Weyl inequality, achieving E_alpha(1) >= 1/(100*alpha) for alpha <= 1/700 (d_0 = 6) and E_alpha(t) >= (1/4100)*(t + 1/alpha) for all t >= 1, 0 < alpha < 1/2 (d_0 = 12), establishing an unconditional Omega(log(1/alpha)) fixed-time separation over all strictly finite-range quadratic fermionic 1D chains (Corollary 6.1).
-Which open part does this address?: Resolves the exact finite-range free-fermion joint (t, alpha) scaling; removes all polylogarithmic factors in fixed-time/small-alpha static (t <= c_0*alpha^{-2/3}) and driven (t <= c_0*alpha^{-3/4}) interacting upper bounds and removes log(e+t) from long-time static bounds; and provides the first strictly finite-range (nearest-neighbor) static and driven small-alpha lower bounds and interacting-vs-free-fermion separation. Remaining open: closing the single log(1/alpha) gap in fixed-time static interacting chains (Omega(1/(alpha*log(1/alpha))) vs O(1/alpha)), removing the remaining single log in the crossover/long-time regimes, and resolving the fixed-time driven strictly finite-range 1/alpha vs 1/alpha^2 gap (single-cut nearest-neighbor bridge obstruction).
-Earlier submissions this builds on: None
-Claim: partial result
-Checker verdict: not applicable (the scoped Lean milestone targets uniform log-free K(t + 1/alpha) and K(t/alpha + 1/alpha^2) across all (t, alpha); all theorems, identities, finite-chain matrices, full-state driven unitary simulations, and 60/240-digit constants in this partial result are independently verified in verify_all.py)
-Materials: https://github.com/QingyunQian/pc-5540-finite-range-renyi
-Sources used:
-- H. Mackay, D. Kim, T. V. Vu, and T. Kuwahara, "Optimal low-rank compression of quantum dynamics" (2026): https://arxiv.org/abs/2609.27497
-- D. Toniolo and S. Bose, "The dynamical alpha-Rényi entropies of local Hamiltonians grow at most linearly in time" (2024/2025): https://arxiv.org/abs/2408.00743
-- D. Kim, Y. Kimura, H. Mackay, Y. Mitsuhashi, H. Nishikawa, C. Rubiliani, C. Shang, A. Ukai, and T. Kuwahara, "Spectral Small-Incremental-Entangling: Breaking Quasi-Polynomial Complexity Barriers in Long-Range Interacting Systems" (2025): https://arxiv.org/abs/2509.12014
-- Physics Commons PC-5540: https://openrsi.foundation/openrsi-physics/#commons/p/PC-5540
-Tools used: Antigravity AI agent (Google DeepMind) with Python 3 (numpy, scipy, mpmath) for symbolic/numerical exploration, full-Hilbert-space unitary simulations, and 60/240-digit arbitrary-precision verification
-AI trajectory: trace/session_trajectory_redacted.jsonl in the linked repository
-Contributors:
-  Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver
-Notes: The manuscript proof.md is self-contained (including elementary proofs of the Poisson-inversion lemma, Rényi-from-approximation lemma, local-projection Weyl inequality, binary entropy bounds, skew-Hermitian Combes-Thomas propagation, Cauchy-Binet/hook-length/RSK/AM-GM Bessel-Hankel determinant lower bound, Total-Degree Left-Commutator Truncation Lemma, and full 3-regime analyses for static and driven chains). All 6 verification suites in verify_all.py pass with zero errors (recorded in verification_output.txt). Section 7 of proof.md documents the remaining static single-log gap and the driven nearest-neighbor bridge obstruction.
-Credit consent:
-- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
-- [x] The website may show contributors' names and affiliations.
+# [PC-5540] Solution: Log-free fixed-time interacting Rényi bounds and two matching regimes for Gaussian product inputs
+
+### Problem
+
+PC-5540 — Optimal joint time and Rényi-index scaling in finite-range quantum chains (https://openrsi.foundation/openrsi-physics/#commons/p/PC-5540)
+
+### Which open part does this address?
+
+Partial progress on finite-range chains. The interacting bounds are log-free at fixed time. For free fermions with pure Gaussian product inputs the upper and lower estimates in my argument have matching order in two regimes, $1\le t\le\alpha^{-1/2}$ and $t\ge\alpha^{-1}$. They leave a gap in between.
+
+### Earlier submissions this builds on
+
+This revises the original submission in response to [the review by Xinglang Zhang and Zhiqing Cui](https://github.com/OpenRSI-Foundation/physics-commons/issues/1204) and [the maintainer's comments](https://github.com/OpenRSI-Foundation/physics-commons/issues/1156#issuecomment-7750872513). The review contains a separate proposed argument for the full crossover. I do not claim that argument as my result.
+
+### Result
+
+1. For finite-range quadratic chains with pure Gaussian product inputs, the length-uniform upper estimate is $O(t+1/(\alpha\log(e+1/(\alpha(1+t)))))$. Static nearest-neighbor examples give $\Omega(t+1/(\alpha\log(e+1/\alpha)))$. As pointed out in #1204, at $\alpha=e^{-x}$ and $t=e^x/x$ the ratio of the envelopes grows as $\Theta(x/\log x)$. I withdraw the claim of a full joint law from these estimates.
+2. Theorems 2 and 3 give $O(1/\alpha)$ for static chains up to $c_0\alpha^{-2/3}$ and $O(1/\alpha^2)$ for driven chains up to $c_0\alpha^{-3/4}$. Longer-time bounds retain logarithms.
+3. The nearest-neighbor encoder is due to [Mackay et al.](https://arxiv.org/pdf/2609.27497), Theorem 7 at $r=1$ (§X.1.1, Eqs. 755–777), with Lemmas 44–45 (Eqs. 784, 792). This already gives $E_\alpha(1)=\Omega(1/\alpha)$. I withdraw priority for the protocol and fixed-time order. Section 6 tracks explicit constants and compares the resulting entropy with the pure Gaussian product-input bound. The one-rail construction requires $L_A,L_B\ge b$. The parallel version has site strength $3/2$ and bond norm at most one.
+
+### Claim
+
+partial result
+
+## Evidence
+
+See [the proof](proof.md), [the verifier](verify_all.py), [the run](verification_output.txt) and [the revision log](log.md). This partial result does not claim the all-time Lean milestone.

@@ -1,4 +1,4 @@
-# Sharp Joint $(t, \alpha)$ Rényi Entanglement Bounds and Strictly Finite-Range Separation in 1D Quantum Chains (PC-5540)
+# Rényi entanglement on finite-range chains: interacting upper bounds and two matching Gaussian regimes (PC-5540)
 
 ## 1. Problem Formulation and Summary of Results
 
@@ -9,32 +9,32 @@ $$\sup_{t \ge 0} \max_{i \in \Lambda} \sum_{X \ni i} \|h_X(t)\|_{\mathrm{op}} \l
 Starting from any pure product state $|\psi_0\rangle = \bigotimes_{x \in \Lambda} |\phi_x\rangle$, let $|\psi(t)\rangle = U_{0 \to t} |\psi_0\rangle$ be the time-evolved state under $U_{0 \to t} = \mathcal{T}\exp\!\big(-i \int_0^t H(s)\,ds\big)$ (which reduces to $e^{-i t H}$ in the **static** case $H(t) \equiv H$), and let $\rho_A(t) = \operatorname{Tr}_B(|\psi(t)\rangle\langle\psi(t)|)$. For Rényi index $0 < \alpha < 1/2$, the entanglement Rényi entropy across $(0, 1)$ is
 $$E_\alpha(t) := \frac{1}{1 - \alpha} \log \operatorname{Tr}\!\big(\rho_A(t)^\alpha\big).$$
 
-All bounds below are **uniform in the chain lengths $L_A, L_B$** (constants depend only on the fixed local parameters $d_0, R, g$).
+Upper bounds are uniform in the two chain lengths. Lower bounds are constructions on sufficiently long chains for each $(t,\alpha)$. In the quadratic upper bound the initial product state must also be Gaussian. The strength of a bond and the sum of strengths incident on a site are different constraints.
 
 ### Comparison with Prior Literature
 
-Prior length-uniform bounds for $0 < \alpha < 1/2$ in 1D finite-range chains were:
+We compare our estimates with the following results. The fixed-time driven lower bound already follows from the single-pair construction of Mackay, Kim, Vu and Kuwahara. The multi-pair protocol in their Theorem 9 uses longer bonds.
 
 | Source | Regime | Upper Bound on $E_\alpha(t)$ ($t \ge 1, 0 < \alpha < 1/2$) | Strictly Finite-Range Lower Bound |
 |---|---|---|---|
 | Toniolo–Bose (`arXiv:2408.00743`, Thm. 1) | Static & driven | $O\!\big(d_0^{1/\alpha - 1}\, t\big)$ | — |
 | Kim–Kuwahara et al. (`arXiv:2509.12014`, Sec. IX, Lem. 22) | Static & driven | $O(t / \alpha)$ | — |
-| Mackay–Kim–Vu–Kuwahara (`arXiv:2609.27497`, Thm. 6, Prop. 63, Lem. 39, Thm. 9) | Free fermions | $O(t + 1/\alpha)$ | Exponentially decaying long-range only |
+| Mackay–Kim–Vu–Kuwahara (`arXiv:2609.27497`, Thm. 6, Prop. 63, Lem. 39, Thm. 9) | Free fermions | $O(t + 1/\alpha)$ | We make no priority claim for the lower bound. |
 | Mackay–Kim–Vu–Kuwahara (`arXiv:2609.27497`, Thm. 6) | Static interacting | $O\!\left(t \log(e+t) + \dfrac{1}{\alpha}\log^2\!\left(e + t + \dfrac{1}{\alpha}\right)\right)$ | Long-range $e^{-2\ell}$ only |
-| Mackay–Kim–Vu–Kuwahara (`arXiv:2609.27497`, Thm. 6) | Driven interacting | $O\!\left(t \log(e+t) + \dfrac{t}{\alpha}\log^2\!\left(e + \dfrac{t}{\alpha}\right) + \dfrac{1}{\alpha^2}\log^3\!\left(e + t + \dfrac{1}{\alpha^2}\right)\right)$ | Long-range $e^{-r}$ only |
-| **This work — Theorem 1** | **Free fermions (static & driven)** | **$O\!\left(t + \dfrac{1}{\alpha \log(e + \frac{1}{\alpha(1+t)})}\right)$** (and $O(t^{2\alpha/R})$ as $t \to 0^+$) | **$\Omega\!\left(t + \dfrac{1}{\alpha \log(e + 1/\alpha)}\right)$** ($R = 1, d_0 = 4$, static!) |
+| Mackay–Kim–Vu–Kuwahara (`arXiv:2609.27497`, Thm. 6) | Driven interacting | $O\!\left(t \log(e+t) + \dfrac{t}{\alpha}\log^2\!\left(e + \dfrac{t}{\alpha}\right) + \dfrac{1}{\alpha^2}\log^3\!\left(e + t + \dfrac{1}{\alpha^2}\right)\right)$ | Theorem 7 at $r=1$, with Lemmas 44–45, already gives nearest-neighbor $\Omega(1/\alpha)$ at $t=1$. |
+| **This work — Theorem 1** | **Quadratic, pure Gaussian product inputs** | **$O\!\left(t + \dfrac{1}{\alpha \log(e + \frac{1}{\alpha(1+t)})}\right)$** (and $O(t^{2\alpha/R})$ as $t \to 0^+$) | **$\Omega\!\left(t + \dfrac{1}{\alpha \log(e + 1/\alpha)}\right)$** ($R = 1, d_0 = 4$, static!) |
 | **This work — Theorem 2** | **Static interacting** | **$O\!\left(\dfrac{1}{\alpha}\right)$** for $t \le c_0 \alpha^{-2/3}$ (**log-free!**); $O\!\left(\dfrac{1}{\alpha}\log(e+\frac{1}{\alpha})\right)$ crossover; **$O\!\left(t\log(e+\frac{1}{\alpha})\right)$** for $t \ge C_2/\alpha$ (**linear in $t$!**) | $\Omega\!\left(t + \dfrac{1}{\alpha \log(e + 1/\alpha)}\right)$ ($R = 1, d_0 = 4$) |
-| **This work — Theorem 3** | **Driven interacting** | **$O\!\left(\dfrac{1}{\alpha^2}\right)$** for $t \le c_0 \alpha^{-3/4}$ (**log-free!**); $O\!\left(\dfrac{1}{\alpha^2}\log(e+\frac{1}{\alpha})\right)$ crossover; **$O\!\left(\dfrac{t}{\alpha}\log(e+\frac{t}{\alpha})\right)$** for $t \ge C_2/\alpha$ | **$\Omega\!\left(t + \dfrac{1}{\alpha}\right)$** ($R = 1, d_0 = 12$; $d_0 = 6$ at fixed $t = 1$) |
-| **This work — Corollary 6.1** | **Separation at fixed $t = 1$** | All finite-range quadratic fermions $\le O\!\left(\dfrac{1}{\alpha\log(e+1/\alpha)}\right)$ | Strictly NN interacting driven $\ge \dfrac{1}{100\,\alpha}$ ($\alpha \le 1/700$) $\implies$ **unconditional $\Omega(\log(1/\alpha))$ separation** |
+| **This work — Theorem 3** | **Driven interacting** | **$O\!\left(\dfrac{1}{\alpha^2}\right)$** for $t \le c_0 \alpha^{-3/4}$ (**log-free!**); $O\!\left(\dfrac{1}{\alpha^2}\log(e+\frac{1}{\alpha})\right)$ crossover; **$O\!\left(\dfrac{t}{\alpha}\log(e+\frac{t}{\alpha})\right)$** for $t \ge C_2/\alpha$ | **$\Omega\!\left(t + \dfrac{1}{\alpha}\right)$** ($R = 1, d_0 = 12, g=3/2$; $d_0 = 6, g=1$ at fixed $t = 1$) |
+| **This work — Corollary 6.1** | **Separation at fixed $t = 1$** | Quadratic, pure Gaussian product inputs $\le O\!\left(\dfrac{1}{\alpha\log(e+1/\alpha)}\right)$ | Strictly NN interacting driven $\ge \dfrac{1}{100\,\alpha}$ ($\alpha \le 1/700$) $\implies$ **$\Omega(\log(1/\alpha))$ separation** |
 
 ### Main Contributions
 
-1. **Theorem 1 (Exact Finite-Range Free-Fermion Law):** For all strictly finite-range quadratic fermionic 1D chains (static or arbitrarily driven), we tighten the Combes–Thomas / Gronwall propagation estimate using the exact skew-symmetric Hermitian-part identity $[S_\kappa]_{uv} = \sinh(\kappa(u-v)) h_{uv}$ and an exact geometric covariance path sum, proving $E_\alpha^{\mathrm{fermion, FR}}(t) \le C\big(t + \frac{1}{\alpha\log(e + 1/(\alpha(1+t)))}\big)$ for $t \ge 1$ (and $O(t^{2\alpha/R})$ as $t \to 0^+$), strictly improving Proposition 63 of `arXiv:2609.27497` by the finite-range factor $1/\log(1/\alpha)$. Conversely, via a strictly nearest-neighbor ($R = 1, d_0 = 4$, bond norm $\le 1$) two-rail static XX chain — analyzed by Parseval–Hölder on a Néel rail and a self-contained **Cauchy–Binet + Hook-Length + RSK + AM–GM** lower bound on a domain-wall rail — we prove the matching lower bound $\Omega(t + \frac{1}{\alpha \log(e + 1/\alpha)})$ on finite chains, closing the free-fermion finite-range scaling completely for all $t \le \alpha^{-1/2}$ and all $t \ge \alpha^{-1}$.
+1. **Theorem 1.** For pure Gaussian product inputs the two envelopes in the table have matching order for $1\le t\le\alpha^{-1/2}$ and for $t\ge\alpha^{-1}$. Our proof leaves the intermediate window open. The upper proof uses skew-symmetric propagation and the covariance path sum. The lower proof uses a Néel rail and Bessel minors on a domain-wall rail.
 2. **Theorem 2 (Log-Free Fixed-Time & Linear-in-$t$ Static Interacting Upper Bound):** Combining width-$R$ super-site coarse-graining, an exact Poisson cut-count tail, and a new **Total-Degree Left-Commutator Truncation Lemma** (Proposition 4.1) inside the buffered Schmidt rank (BSR) framework of `arXiv:2609.27497`, we eliminate **both** $\log^2(1/\alpha)$ factors from the fixed-time / small-$\alpha$ static bound (yielding the **log-free** bound $E_\alpha^{\mathrm{static, FR}}(t) \le C/\alpha$ for all $1 \le t \le c_0 \alpha^{-2/3}$), eliminate the $\log(e + t)$ factor in the long-time regime (yielding **strictly linear** growth $E_\alpha^{\mathrm{static, FR}}(t) \le C t \log(e + 1/\alpha)$ for all $t \ge C_2/\alpha$), and shave a full logarithm in the crossover window.
-3. **Theorem 3 (Log-Free Fixed-Time & Sharpened Joint Driven Interacting Upper Bound):** Injecting the strictly finite-range Poisson cut-count bound into the optimized driven low-BSR theorem (`thm:time-dependent-low-BSR`, Eq. (7706) of `arXiv:2609.27497`) produces an exact cancellation of the 1D basis logarithm $\mathfrak{b}_Q(J) = O(\log L)$ against the factorial cut-count logarithm $1/\log(L/(t\ell))$, yielding a **log-free** rank profile $\log R_{\mathrm{dr}}^{\mathrm{FR}}(L) \le C L^{2/3}$ for $L \ge \max(e^4, c_1 t^4)$. This eliminates **all three** $\log^3(1/\alpha)$ factors in the fixed-time / small-$\alpha$ regime (giving **log-free** $E_\alpha^{\mathrm{driven, FR}}(t) \le C/\alpha^2$ for all $1 \le t \le c_0 \alpha^{-3/4}$), shaves two log powers in the crossover window, and shaves a full log power (and kills $t\log t$) in the long-time regime $t \ge C_2/\alpha$.
-4. **Theorem 4 & Corollary 6.1 (First Strictly Nearest-Neighbor Interacting Driven Lower Bound and Unconditional Separation from Free Fermions):** Using an explicit strictly nearest-neighbor ($R = 1$, 2-local, bond norm $\le 1$) driven protocol on a finite chain of length $2b$ combined with a clean local-projection Weyl inequality (Lemma 2.3), we prove $E_\alpha(1) \ge \frac{1}{100\,\alpha}$ for all $0 < \alpha \le 1/700$ at $d_0 = 6$ (and $E_\alpha(t) \ge \frac{1}{4100}(t + 1/\alpha)$ for all $t \ge 1, 0 < \alpha < 1/2$ at $d_0 = 12$). This provides the first strictly finite-range small-$\alpha$ interacting lower bound (replacing the exponentially decaying $e^{-r}$ couplings of `arXiv:2609.27497` Theorem 9) and establishes an **unconditional $\Omega(\log(1/\alpha))$ fixed-time separation** between strictly finite-range interacting driven 1D chains and all strictly finite-range quadratic fermionic 1D chains.
+3. **Theorem 3 (Log-Free Fixed-Time & Sharpened Joint Driven Interacting Upper Bound):** Injecting the strictly finite-range Poisson cut-count bound into the optimized driven low-BSR theorem (`thm:time-dependent-low-BSR`, Eq. (617) of `arXiv:2609.27497`) produces an exact cancellation of the 1D basis logarithm $\mathfrak{b}_Q(J) = O(\log L)$ against the factorial cut-count logarithm $1/\log(L/(t\ell))$, yielding a **log-free** rank profile $\log R_{\mathrm{dr}}^{\mathrm{FR}}(L) \le C L^{2/3}$ for $L \ge \max(e^4, c_1 t^4)$. This eliminates **all three** $\log^3(1/\alpha)$ factors in the fixed-time / small-$\alpha$ regime (giving **log-free** $E_\alpha^{\mathrm{driven, FR}}(t) \le C/\alpha^2$ for all $1 \le t \le c_0 \alpha^{-3/4}$), shaves two log powers in the crossover window, and shaves a full log power (and kills $t\log t$) in the long-time regime $t \ge C_2/\alpha$.
+4. **Theorem 4 and Corollary 6.1.** Section 6 gives explicit constants for the known nearest-neighbor drive of Mackay et al., Theorem 7 at $r=1$, and compares it with the Gaussian product-input upper bound. We withdraw the claim to have introduced this protocol or first established its $\Omega(1/\alpha)$ fixed-time order.
 
-Section 7 documents the two crisp remaining sub-questions for strictly finite-range interacting chains (the single $\log(1/\alpha)$ gap in fixed-$t$ static interacting chains, and the $1/\alpha$ vs $1/\alpha^2$ finite-range bridge obstruction in fixed-$t$ driven chains).
+I thank [Xinglang Zhang and Zhiqing Cui for the community review](https://github.com/OpenRSI-Foundation/physics-commons/issues/1204), including the crossover test, the input qualification, the local-strength count and the auxiliary estimates. The review also gives a separate argument for the full Gaussian crossover and beyond. That argument belongs to the reviewers. Theorem 1 uses only the bounds below.
 
 ---
 
@@ -113,7 +113,7 @@ using $x^{2m} \le x^2$ and $\sum_{m=1}^\infty \frac{1}{2m(2m-1)} = \sum_{m=1}^\i
 
 ---
 
-## 3. Theorem 1: Exact Joint $(t, \alpha)$ Scaling for Strictly Finite-Range Quadratic Fermions
+## 3. Quadratic fermions with pure Gaussian product inputs
 
 Consider a finite 1D fermionic chain $\Lambda = \{-L_A + 1, \dots, L_B\}$ with $r_f \ge 1$ fermionic modes ($2 r_f$ Majorana operators $\gamma_x \in \mathbb{C}^{2r_f}$, $\{\gamma_{x,a}, \gamma_{y,b}\} = 2\delta_{xy}\delta_{ab}$) per site, evolving under any (static or time-dependent) strictly finite-range quadratic Hamiltonian
 $$H(t) = \frac{i}{4} \sum_{x, y \in \Lambda} \gamma_x^T h_{xy}(t) \gamma_y,$$
@@ -121,20 +121,21 @@ where $h_{xy}(t) \in \mathbb{R}^{2r_f \times 2r_f}$, $h_{yx}(t) = -h_{xy}(t)^T$,
 $$\sup_{t \ge 0} \max_{x \in \Lambda} \sum_{y \neq x} \|h_{xy}(t)\|_{\mathrm{op}} \le g_{\mathrm{off}}.$$
 (On-site skew-symmetric terms $h_{xx}(t)$ may be **arbitrarily large**; they drop out identically from the propagation bound below.)
 
-### Theorem 1 (Exact Finite-Range Free-Fermion Joint $(t, \alpha)$ Law)
+### Theorem 1 (two matching regimes for finite-range free fermions)
 
 1. **(Upper Bound — Static & Arbitrarily Driven):** Starting from any pure product Gaussian state $|\psi_0\rangle = \bigotimes_{x \in \Lambda} |\phi_x\rangle$, for **all** $t > 0$ and **all** $0 < \alpha < 1/2$ (uniformly in $L_A, L_B$),
    $$E_\alpha(t) \le r_f (u_* - 1)\log 2 + \frac{r_f K_0^\alpha}{1 - \alpha} \exp\!\left(-\frac{2\alpha u_*}{R}\log\frac{u_*}{\widetilde A}\right)\left(1 + \frac{R}{2\alpha \log(u_*/\widetilde A)}\right),$$
    where $\widetilde A := e^{3/2} g_{\mathrm{off}} R t$, $K_0 := \frac{r_f R^3 (2+R)^2 (R+4)}{4}$, and
    $$u_* := \max\!\left(1,\; \left\lceil e^{5/2} g_{\mathrm{off}} R t + \frac{3 R}{2\alpha \log\!\left(e + \dfrac{1}{2 e^{1/2} g_{\mathrm{off}} \alpha t}\right)} \right\rceil\right).$$
    In particular:
-   - For all $t > 0$ and $0 < \alpha < 1/2$ with $g_{\mathrm{off}} t \ge 1$ (and uniformly for all $t \ge 1$ at fixed $g_{\mathrm{off}}, R, r_f$),
+   - For $g_{\mathrm{off}}t\ge 1$ (take a positive upper bound on the rate),
      $$E_\alpha(t) \le C_1(r_f, R)\!\left(g_{\mathrm{off}} t + \frac{1}{\alpha \log\!\left(e + \dfrac{1}{\alpha(1 + g_{\mathrm{off}} t)}\right)}\right),$$
-     with explicit constant $C_1(r_f, R) \le 18\, r_f R \big(1 + K_0^{1/2} e^{-1}\big)$ (numerically verified $\le 8.09$ at $r_f = R = g_{\mathrm{off}} = 1$).
+     where one may take $C_1=14r_fR(\log 2+4\sqrt{K_0}/e)$. Suite 1.4 samples 16 points and tests a separate counterexample to the former numerical estimate. It gives no uniform constant.
    - As $t \to 0^+$ at fixed $\alpha \in (0, 1/2)$ (specifically whenever $u_* = 1$ and $\widetilde A < 1/e$), the head vanishes and $E_\alpha(t) \le \frac{2 r_f K_0^\alpha}{1-\alpha}(e^{3/2} g_{\mathrm{off}} R t)^{2\alpha/R} \big(1 + \frac{R}{2\alpha \log(1/\widetilde A)}\big) \to 0$.
-2. **(Matching Strictly Nearest-Neighbor Static Lower Bound):** There exists an explicit family of static strictly nearest-neighbor ($R = 1$, $d_0 = 4$, two-rail XX) spin/fermion Hamiltonians on finite chains $\Lambda = \{-L+1, \dots, L\}$ with every bond norm $\le 1$ and a pure product initial state $|\psi_0\rangle$ such that, for every $t \ge 1$, every $0 < \alpha < 1/2$, and every sufficiently large finite length $L \ge L_0(t, \alpha)$,
+2. **(Strictly Nearest-Neighbor Static Lower Bound):** There exists an explicit family of static strictly nearest-neighbor ($R = 1$, $d_0 = 4$, two-rail XX) spin/fermion Hamiltonians on finite chains $\Lambda = \{-L+1, \dots, L\}$ with every bond norm $\le 1$ (hence site strength at most two) and a pure Gaussian product initial state $|\psi_0\rangle$ such that, for every $t \ge 1$, every $0 < \alpha < 1/2$, and every sufficiently large finite length $L \ge L_0(t, \alpha)$,
    $$E_\alpha(t) \ge \frac{\log 2}{4}\, t + \frac{1}{100\,\alpha \log(e + 1/\alpha)}.$$
 
+For $t\in[1,\alpha^{-1/2}]$, $\log(e+1/(\alpha(1+t)))$ is comparable to $\log(e+1/\alpha)$, since $1+t\le2/\sqrt{\alpha}$. For $t\ge\alpha^{-1}$ both estimates have order $t$. These are statements for fixed local parameters encompassing the examples. At smaller positive strength rescale time by a fixed factor when comparing asymptotic orders. In contrast, along $\alpha=e^{-x},\ t=e^x/x$, the lower expression is asymptotic to $2e^x/x$ and the upper expression to $e^x/\log x$. The ratio grows like $x/(2\log x)$. This gap concerns our bounds on the supremum and does not imply a gap in the entropy itself.
 **Proof of Part 1 (Upper Bound).**
 
 *Step 1: Exact skew-Hermitian Combes–Thomas / Gronwall propagation.*
@@ -173,11 +174,11 @@ Finally, observe that $\lambda_1^{-1} = \frac{R}{2\alpha \log(u_*/\widetilde A)}
 $$E_\alpha(t) \le r_f\big(\log 2 + 4 K_0^{1/2} e^{-1}\big)\, u_*.$$
 For $g_{\mathrm{off}} t \ge 1$, we have $\frac{B_1}{A_1} = \frac{1}{2\sqrt{e}\, g_{\mathrm{off}} \alpha t} \ge \frac{1}{2\sqrt{e}} \cdot \frac{1}{\alpha(1 + g_{\mathrm{off}} t)}$; since $c := (2\sqrt{e})^{-1} > (2e)^{-1}$ obeys $(e + c x)^2 = e^2 + 2ec x + c^2 x^2 \ge e + x$ for all $x \ge 0$, we have $\log(e + c x) \ge \frac{1}{2}\log(e + x)$, yielding
 $$u_* \le 1 + e^{5/2} g_{\mathrm{off}} R t + \frac{3 R}{\alpha \log\!\left(e + \frac{1}{\alpha(1 + g_{\mathrm{off}} t)}\right)},$$
-and thus the stated $O\!\big(g_{\mathrm{off}} t + \frac{1}{\alpha \log(e + 1/(\alpha(1+g_{\mathrm{off}} t)))}\big)$ bound. $\square$
+so $1+e^{5/2}g_{\mathrm{off}}Rt\le 14g_{\mathrm{off}}Rt$ proves the stated constant. An upper bound $g_{\mathrm{off}}$ can always be increased to at least one for the fixed-parameter $t\ge1$ comparison. $\square$
 
 ---
 
-**Proof of Part 2 (Matching Strictly Nearest-Neighbor Static Lower Bound).**
+**Proof of Part 2 (Strictly Nearest-Neighbor Static Lower Bound).**
 
 Consider two decoupled parallel nearest-neighbor qubit/fermion rails on $\Lambda_L = \{-L+1, \dots, L\}$ (local dimension $d_0 = 2 \times 2 = 4$), with static strictly nearest-neighbor Hamiltonian $H = H^{(1)} \otimes I + I \otimes H^{(2)}$ and product initial state $|\psi_0\rangle = |\psi_{\text{Néel}}\rangle \otimes |\psi_{\text{DW}}\rangle$. Since the rails do not interact, $E_\alpha(t) = E_\alpha^{(1)}(t) + E_\alpha^{(2)}(t)$. Under the Jordan–Wigner transformation, each rail is a nearest-neighbor XX spin chain $h_{j,j+1}^{(\nu)} = \frac{J_\nu}{2}(X_{\nu,j} X_{\nu,j+1} + Y_{\nu,j} Y_{\nu,j+1})$ with operator norm $\|h_{j,j+1}^{(\nu)}\|_{\mathrm{op}} = J_\nu$. We set $J_1 = 1/2$ and $J_2 = \min(1/2, 1/(2t)) \le 1/2$, so the total bond norm on every edge $(j, j+1)$ is $\|h_{j,j+1}^{(1)} + h_{j,j+1}^{(2)}\|_{\mathrm{op}} \le 1/2 + 1/2 = 1$.
 
@@ -195,15 +196,16 @@ whence $\sum_{n=1}^\infty n J_n(2t)^2 \ge \frac{t^2}{\sqrt{1 + 3 t^2}}$. For all
 
 *Rail 2 (Domain-Wall XX — exact $\frac{1}{\alpha\log(e+1/\alpha)}$ growth via Cauchy–Binet, Hook-Length, RSK, and AM–GM).*
 For $t \ge 1$, set $J_2 = \frac{1}{2t} \le \frac{1}{2}$ so $2 J_2 t = 1$, and evolve the domain-wall product state $|\psi_{\text{DW}}\rangle = \prod_{x \le 0} c_x^\dagger |0\rangle$ under $H^{(2)} = J_2 \sum_j (c_j^\dagger c_{j+1} + c_{j+1}^\dagger c_j)$. On $\mathbb{Z}$, $U_{xy}^{(2)}(t) = (-i)^{x-y} J_{x-y}(1)$, and $C_{BB}(t) = U_{BA}(t) U_{BA}(t)^\dagger$ has eigenvalues $p_1 \ge p_2 \ge \dots \ge 0$ equal to the squared singular values of $U_{BA}(t)$ ($a \ge 1, b \le 0$). First,
-$$\operatorname{Tr}(C_{BB}(t)) = \|U_{BA}(t)\|_F^2 = \sum_{n=1}^\infty n J_n(1)^2 = 0.221223\dots < \frac{1}{4},$$
-so every mode satisfies $p_j < 1/4$, and Lemma 2.4(2) gives $E_\alpha^{(2,\infty)}(t) \ge \frac{\log 2}{2} \sum_{j \ge 1} p_j^\alpha$.
+$$\operatorname{Tr}(C_{BB}(t)) = \|U_{BA}(t)\|_F^2 = \sum_{n=1}^\infty n J_n(1)^2 < \sum_{n=1}^\infty n^2 J_n(1)^2=\tfrac14,$$
+by Parseval on the derivative of $e^{i\sin\theta}$ and symmetry of the coefficients. Strictness follows already from $J_2(1)>0$ by its alternating series. Thus
+every mode satisfies $p_j < 1/4$, and Lemma 2.4(2) gives $E_\alpha^{(2,\infty)}(t) \ge \frac{\log 2}{2} \sum_{j \ge 1} p_j^\alpha$.
 
 For any $k \ge 1$, consider the $k \times k$ submatrix of $U_{BA}(t)$ on rows $a \in \{1, \dots, k\}$ and columns $b \in \{-(k-1), \dots, 0\}$. After stripping the diagonal unitary phases $(-i)^{k + i - j}$ ($0 \le i, j < k$), this submatrix equals $B_k(1/2)$, where
 $$B_k(\tau) := \big[J_{k + i - j}(2\tau)\big]_{0 \le i, j < k}.$$
 By Cauchy interlacing (or Weyl's multiplicative singular-value inequality for submatrices) and AM–GM,
 $$\prod_{j=1}^k p_j = \prod_{j=1}^k \sigma_j(U_{BA}(t))^2 \ge |\det B_k(1/2)|^2 \implies \sum_{j=1}^k p_j^\alpha \ge k\, |\det B_k(1/2)|^{2\alpha/k}.$$
 
-We now prove in eight lines that for all $\tau > 0$ and all $k \ge 1$,
+For $0<\tau\le\sqrt{\log 2}$ and every $k\ge1$ we have
 $$\det B_k(\tau) \ge (2 - e^{\tau^2})\, \left(\frac{\tau}{k}\right)^{k^2}.$$
 1. *Banded Toeplitz factorization:* For $r, c \in \mathbb{Z}$, define semi-infinite matrices $(T_+)_{r, m} = \tau^{m-r}/(m-r)!$ and $(T_-)_{m, c} = (-\tau)^{m-c}/(m-c)!$ (with $1/n! := 0$ for $n < 0$). Their product is $(T_+ T_-)_{r, c} = \sum_{m \ge \max(r, c)} \frac{\tau^{m-r}(-\tau)^{m-c}}{(m-r)!(m-c)!} = J_{c - r}(2\tau)$, so $B_k(\tau)^T$ is the $(r \in \{0, \dots, k-1\}, c \in \{k, \dots, 2k-1\})$ submatrix of $T_+ T_-$.
 2. *Cauchy–Binet + Jacobi–Trudi:* By Cauchy–Binet, $\det B_k(\tau) = \sum_{k \le m_1 < \dots < m_k} \det[\tau^{m_r - (i-1)}/(m_r - (i-1))!]_{1 \le i, r \le k} \det[(-\tau)^{m_r - (k+j-1)}/(m_r - (k+j-1))!]_{1 \le r, j \le k}$ (terms with $m_1 < k$ vanish identically). Reindexing $m_r = k + r - 1 + \lambda_{k+1-r}$ by partitions $\lambda = (\lambda_1 \ge \dots \ge \lambda_k \ge 0)$ and reversing row/column order in both determinants gives
@@ -213,7 +215,7 @@ $$\det B_k(\tau) \ge (2 - e^{\tau^2})\, \left(\frac{\tau}{k}\right)^{k^2}.$$
 5. *RSK bound:* Since $\sum_{\lambda \vdash n} (f^\lambda)^2 = n!$ (Robinson–Schensted correspondence),
    $$\sum_{\substack{\ell(\lambda) \le k \\ \lambda \neq \emptyset}} \frac{\tau^{2|\lambda|}}{H(\lambda)^2} = \sum_{\substack{\ell(\lambda) \le k \\ \lambda \neq \emptyset}} \frac{(f^\lambda)^2}{(|\lambda|!)^2}\,\tau^{2|\lambda|} \le \sum_{n=1}^\infty \frac{\tau^{2n}}{n!} = e^{\tau^2} - 1,$$
    whence $\det B_k(\tau) \ge s_{(k^k)}(\tau)\big(1 - (e^{\tau^2} - 1)\big) = (2 - e^{\tau^2})\, \tau^{k^2}/H(k^k)$.
-6. *One-line AM–GM superfactorial bound:* The $k^2$ hook lengths of the $k \times k$ square $(k^k)$ are $h(i, j) = 2k + 1 - i - j$ ($1 \le i, j \le k$), whose arithmetic mean is $k$. By AM–GM, $H(k^k) = \prod_{i,j=1}^k h(i, j) \le k^{k^2}$.
+6. *One-line AM–GM superfactorial bound:* The $k^2$ hook lengths of the $k \times k$ square $(k^k)$ are $h(i, j) = 2k + 1 - i - j$ ($1 \le i, j \le k$), whose arithmetic mean is $k$. By AM–GM, $H(k^k) = \prod_{i,j=1}^k h(i, j) \le k^{k^2}$. The substitution into step 5 preserves the lower bound since $2-e^{\tau^2}\ge0$ on the stated interval.
 
 Evaluating at $\tau = 1/2$ gives $\det B_k(1/2) \ge c_{\mathrm{det}} (2k)^{-k^2}$ with $c_{\mathrm{det}} := 2 - e^{1/4} > 0.7159$. Now bound $E_\alpha^{(2,\infty)}(t)$ for all $\alpha \in (0, 1/2)$:
 - If $0 < \alpha \le 1/6$: let $x := \frac{1}{2\alpha \log(e + 1/\alpha)} \ge \frac{3}{\log(e + 6)} > 1.38$ and choose $k := \lfloor x \rfloor \ge 1$. Then $k \ge x/2$ and $2k \le 2x \le \frac{1}{\alpha} < e + \frac{1}{\alpha}$, so $2\alpha k \log(2k) \le 2\alpha x \log(e + 1/\alpha) = 1$, i.e. $(2k)^{-2\alpha k} \ge e^{-1}$. Since $2\alpha/k \le 1/3 < 1$, $c_{\mathrm{det}}^{2\alpha/k} \ge c_{\mathrm{det}}$. Therefore
@@ -283,7 +285,7 @@ where $s_Q = \lfloor 2 Q / \ell \rfloor \le C_1'\big(t + \frac{L + \log^2(e + L 
 We now apply Lemma 2.2 in the three regimes:
 
 1. **Fixed-time / small-$\alpha$ regime ($1 \le t \le c_0 \alpha^{-2/3}$):**
-   For any $L \ge \max(e^2, c_1 t^3)$ (with $c_1 := \max(1, \kappa^3)$), set $\ell := \lceil \sqrt{L} \rceil$. Then $L / (\kappa t \ell) \ge c_1^{-1/3} L^{1/2}/t \ge L^{1/6}$, so $\log(e + L/(\kappa t \ell)) \ge \frac{1}{6}\log(e + L)$. Since $t \le L^{1/3}$ and $\ell t \le 2 L^{5/6}$, we have $s_Q \le C_a \frac{\sqrt{L}}{\log(e + L)}$, $N \le C_a L$, and $M/s_Q = O(1)$ (or $s_Q \log(e(1+M/s_Q)) \le C_a(s_Q + M) \ll \sqrt{L}$). Consequently,
+   For any $L \ge \max(e^2, c_1 t^3)$ (with $c_1 := \max(1, (2\kappa)^3)$), set $\ell := \lceil \sqrt{L} \rceil$. Since $\ell\le 2\sqrt L$, $L / (\kappa t \ell) \ge (2\kappa)^{-1} L^{1/2}/t \ge L^{1/6}$, so $\log(e + L/(\kappa t \ell)) \ge \frac{1}{6}\log(e + L)$. Since $t \le L^{1/3}$ and $\ell t \le 2 L^{5/6}$, we have $s_Q \le C_a \frac{\sqrt{L}}{\log(e + L)}$, $N \le C_a L$, and $s_Q \log(e(1+M/s_Q)) \le C_a(s_Q + M) \ll \sqrt{L}$. Consequently,
    $$s_Q \log\!\left(e\left(1 + \frac{N}{s_Q}\right)\right) \le C_b \frac{\sqrt{L}}{\log(e + L)} \cdot \log(e + L) = C_b \sqrt{L},$$
    while $\log N_{\mathrm{ph}}(Q) = O(\log^2(e + L)) = O(\sqrt{L})$. Hence $\Phi_{\mathrm{st}}(L; \lceil\sqrt{L}\rceil) \le C_B \sqrt{L}$ for all $L \ge \max(e^2, c_1 t^3)$ (proving the log-free rank assertion!). Setting $L_0 := \lceil (4 C_B)^2 / \alpha^2 \rceil$ and $c_0 := (4 C_B)^{2/3} c_1^{-1/3}$, every $t \le c_0 \alpha^{-2/3}$ satisfies $c_1 t^3 \le L_0$, so every $L \ge L_0$ obeys $(1-\alpha)\Phi_{\mathrm{st}}(L+1) \le C_B \sqrt{2 L} \le \alpha L$. Lemma 2.2 gives $E_\alpha(t) \le C_B \sqrt{L_0} + \frac{\log(4/\alpha)}{1-\alpha} \le C_{\mathrm{st}} / \alpha$.
 
@@ -318,17 +320,17 @@ $$E_\alpha^{\mathrm{driven, FR}}(t) \le \begin{cases}
 **Proof.**
 Coarse-grain into width-$R$ super-sites as in Section 4, so every off-diagonal block has $r_j = 1$ and the time-dependent cut-count rate obeys $K_\eta[0, t] = \int_0^t \sum_{r=1}^\ell K_r(s) e^{\eta r}\, ds \le \kappa t \ell e^\eta$ for **every** $\eta > 0$ (with $\kappa = g R$).
 
-Apply Theorem 4 (`thm:time-dependent-low-BSR`, Eqs. (7649)–(7709)) of `arXiv:2609.27497` using the **optimized** common-basis construction (`eq:td-final-BSR-optimized-factor`, Eq. (7706)), while keeping the fixed microscopic localization rate $\mu_0 = O(1)$ inside `lem:td-transported-localization` so that the short-time interval $t_c = \Omega(1)$, step count $M \le C(1 + t)$, and constants $c_2, C_2 > 0$ remain independent of $\eta$, $t$, $\ell$, $Q$, and $J$. Because Eq. (7655) of `arXiv:2609.27497` holds for every $\eta > 0$, choosing $Q$ via Lemma 2.1 with $A = \kappa t \ell$ and $B = L + \log(4 N_{\mathrm{ph}}(Q))$ yields cut-count error $\le \frac{1}{2} e^{-L}$ with
+Apply Theorem 4 (`thm:time-dependent-low-BSR`, Eqs. (614)–(617)) of `arXiv:2609.27497` using the **optimized** common-basis construction (`eq:td-final-BSR-optimized-factor`, Eq. (617)), while keeping the fixed microscopic localization rate $\mu_0 = O(1)$ inside `lem:td-transported-localization` so that the short-time interval $t_c = \Omega(1)$, step count $M \le C(1 + t)$, and constants $c_2, C_2 > 0$ remain independent of $\eta$, $t$, $\ell$, $Q$, and $J$. Because the finite-range cut-count bound in §4 applies to the first term in Eq. (614) for every $\eta > 0$, choosing $Q$ via Lemma 2.1 with $A = \kappa t \ell$ and $B = L + \log(4 N_{\mathrm{ph}}(Q))$ yields cut-count error $\le \frac{1}{2} e^{-L}$ with
 $$s_Q = \left\lfloor \frac{2 Q}{\ell} \right\rfloor \le C_1\left(t + \frac{L + \log^2(e + L + t\ell)}{\ell \log\!\left(e + \dfrac{L}{\kappa t\ell}\right)}\right),$$
 and choosing $J := \lceil c_2^{-1}(\Gamma_{\mathrm{off}}(t) + C_2 b_Q t + L + \log(2 N_{\mathrm{ph}}(Q))) \rceil \le C_1(L + t\ell + \log^2(e + L + t\ell))$ yields branch error $\le \frac{1}{2} e^{-L}$, so $\|U_{0\to t} - \widetilde U_{t,Q,J}^{\mathrm{td}}\|_{\mathrm{op}} \le e^{-L}$.
 
-In 1D, Eq. (7856) (`eq:td-bQJ-one-dimensional`) of `arXiv:2609.27497` gives $\mathfrak{b}_Q(J) \le C_0 \log(e + Q + J)$. Using the sharp binomial bounds in Eqs. (7693)–(7694) and the buffer conversion $d_R^{2\ell}$, the Schmidt rank exponent $\Phi_{\mathrm{dr}}(L; \ell) := \log \operatorname{SR}(\widetilde U_{t,Q,J}^{\mathrm{td}})$ satisfies
+In 1D, Eq. (630) (`eq:td-bQJ-one-dimensional`) of `arXiv:2609.27497` gives $\mathfrak{b}_Q(J) \le C_0 \log(e + Q + J)$. Using the binomial factors in Eqs. (615)–(617) and the buffer conversion $d_R^{2\ell}$, the Schmidt rank exponent $\Phi_{\mathrm{dr}}(L; \ell) := \log \operatorname{SR}(\widetilde U_{t,Q,J}^{\mathrm{td}})$ satisfies
 $$\Phi_{\mathrm{dr}}(L; \ell) \le C_*\!\left[\ell + \log N_{\mathrm{ph}}(Q) + s_Q \log\!\left(e\left(1 + \frac{M}{s_Q}\right)\right) + s_Q \log\!\left(e\left(1 + \frac{J}{s_Q}\right)\right) + \sqrt{s_Q (J + s_Q)\log(e + Q + J)}\right].$$
 
 We now apply Lemma 2.2 in the three regimes:
 
 1. **Fixed-time / small-$\alpha$ regime ($1 \le t \le c_0 \alpha^{-3/4}$):**
-   For $L \ge \max(e^4, c_1 t^4)$ (with $c_1 := \max(1, \kappa^4)$), set $\ell := \lceil L^{2/3} \rceil$. Then $L/(\kappa t \ell) \ge c_1^{-1/4} L^{1/3}/t \ge L^{1/12}$, so $\log(e + L/(\kappa t \ell)) \ge \frac{1}{12}\log(e + L)$. Since $t \le L^{1/4}$ and $t\ell \le 2 L^{11/12}$, we have $Q \le C_a \frac{L}{\log(e+L)}$, $s_Q \le C_a \frac{L^{1/3}}{\log(e + L)}$, $J \le C_a L$, and $\log(e + Q + J) \le C_a \log(e + L)$. **The logarithms cancel identically in the optimized shell-rank factor:**
+   For $L \ge \max(e^4, c_1 t^4)$ (with $c_1 := \max(1, (2\kappa)^4)$), set $\ell := \lceil L^{2/3} \rceil$. Since $\ell\le 2L^{2/3}$, $L/(\kappa t \ell) \ge (2\kappa)^{-1} L^{1/3}/t \ge L^{1/12}$, so $\log(e + L/(\kappa t \ell)) \ge \frac{1}{12}\log(e + L)$. Since $t \le L^{1/4}$ and $t\ell \le 2 L^{11/12}$, we have $Q \le C_a \frac{L}{\log(e+L)}$, $s_Q \le C_a \frac{L^{1/3}}{\log(e + L)}$, $J \le C_a L$, and $\log(e + Q + J) \le C_a \log(e + L)$. **The logarithms cancel identically in the optimized shell-rank factor:**
    $$\sqrt{s_Q (J + s_Q) \log(e + Q + J)} \le C_b \sqrt{\frac{L^{1/3}}{\log(e + L)} \cdot L \cdot \log(e + L)} = C_b L^{2/3}.$$
    The remaining terms are strictly lower order: $\ell = O(L^{2/3})$, $\log N_{\mathrm{ph}}(Q) = O(\log^2 L)$, $s_Q\log(e(1+M/s_Q)) = O(L^{1/3})$, and $s_Q\log(e(1+J/s_Q)) = O(L^{1/3})$. Thus $\Phi_{\mathrm{dr}}(L; \lceil L^{2/3}\rceil) \le C_D L^{2/3}$ for all $L \ge \max(e^4, c_1 t^4)$ (proving the log-free rank bound!). Setting $L_0 := \lceil (4 C_D)^3/\alpha^3 \rceil$ and $c_0 := (4 C_D)^{3/4} c_1^{-1/4}$, every $t \le c_0 \alpha^{-3/4}$ has $c_1 t^4 \le L_0$, so every $L \ge L_0$ obeys $(1-\alpha)\Phi_{\mathrm{dr}}(L+1) \le C_D (2 L)^{2/3} \le \alpha L$. Lemma 2.2 gives $E_\alpha(t) \le C_D L_0^{2/3} + \frac{\log(4/\alpha)}{1-\alpha} \le C_{\mathrm{dr}} / \alpha^2$.
 
@@ -346,9 +348,9 @@ We now apply Lemma 2.2 in the three regimes:
 
 ---
 
-## 6. Theorem 4: First Strictly Nearest-Neighbor Interacting Driven Lower Bound & Separation
+## 6. Constants for a known nearest-neighbor protocol and a Gaussian comparison
 
-We now construct an explicit **strictly nearest-neighbor** ($R = 1$, 2-local) driven 1D protocol achieving $E_\alpha(1) = \Omega(1/\alpha)$ at fixed time $t = 1$ (and $E_\alpha(t) = \Omega(t + 1/\alpha)$ uniformly for all $t \ge 1, 0 < \alpha < 1/2$), eliminating the exponentially decaying long-range couplings ($e^{-r}$) of `arXiv:2609.27497` Theorem 9 and proving an unconditional separation from all strictly finite-range quadratic fermionic chains.
+**Attribution.** We use Mackay, Kim, Vu and Kuwahara, [Theorem 7, §X.1.1, Eqs. (755)–(777)](https://arxiv.org/pdf/2609.27497), at graph distance $r=1$. Their ancilla–qutrit encoder and cut pulse already have $d_0=6$, $R=1$, $g=1$ and duration below $0.542$ in this case. Set the Hamiltonian to zero for the remaining time. Their Lemmas 44–45, Eqs. (784) and (792), give the fixed-time order: the projected amplitude costs $\exp[-O(b^2)]$ while the entangled block gains order $b$ in the entropy. Taking $b$ of order $c/\alpha$ with sufficiently small fixed $c$ balances $b$ against $\alpha b^2$. This gives $\Omega(1/\alpha)$ already in their work. Below we change pulse sizes and track constants using Lemma 2.3. The estimates here do not claim a new encoder.
 
 ### Protocol Construction ($R = 1$, Local Dimension $d_0 = 6$, Bond Norm $\le 1$)
 
@@ -369,11 +371,11 @@ Then $T_b = \frac{1}{2} + \frac{1}{10} 2^{-b/2} c_b^2 < 0.6 < 1$ for every $b \g
 
 ### Theorem 4 (Strictly Nearest-Neighbor Interacting Driven Lower Bound)
 
-1. *(Fixed Time $t = 1$, $d_0 = 6, R = 1, g = 1$):* For every $b \ge 1$ and every $0 < \alpha < 1/2$, the protocol above produces $|\Psi_b\rangle = U_b |\psi_0\rangle$ at time $t = 1$ obeying
+1. *(Fixed Time $t = 1$, $d_0 = 6, R = 1, g = 1$):* On chains with $L_A,L_B\ge b$, for every $b \ge 1$ and every $0 < \alpha < 1/2$, the protocol above produces $|\Psi_b\rangle = U_b |\psi_0\rangle$ at time $t = 1$ obeying
    $$E_\alpha(\rho_A(1)) \ge (b - 1)\log 2 - \frac{\log 5}{1 - \alpha} - \frac{\alpha}{1 - \alpha}\big(8 b^2 + 85\big).$$
-   In particular, optimizing $b = \lfloor \frac{(1-\alpha)\log 2}{16\alpha} \rfloor$ yields, for every $0 < \alpha \le 1/700$ and every finite chain length $\ge 2b$,
+   In particular, optimizing $b = \lfloor \frac{(1-\alpha)\log 2}{16\alpha} \rfloor$ yields, for every $0 < \alpha \le 1/700$ and every cut with $L_A,L_B\ge b$,
    $$E_\alpha(1) \ge \frac{1}{100\,\alpha}.$$
-2. *(All $t \ge 1$ and $0 < \alpha < 1/2$, $d_0 = 12, R = 1, g = 1$):* Composing the half-norm driven protocol ($\Delta_b^{\mathrm{half}} := \frac{1}{8 b 2^b}$, bond norm $\le 1/2$, duration $T_b^{\mathrm{half}} = 2^b(4 b \Delta_b^{\mathrm{half}} + 2\Delta_{1,b}) < 0.65 < 1$, envelope $-\log(a_b^2) \le 8 b^2 + 130$) on a parallel rail alongside Rail 1 of Theorem 1 (Néel XX chain, bond norm $\le 1/2$) gives a strictly nearest-neighbor ($R = 1, d_0 = 12$, total bond norm $\le 1$) driven chain satisfying, for **all** $t \ge 1$ and **all** $0 < \alpha < 1/2$,
+2. *(All $t \ge 1$ and $0 < \alpha < 1/2$, $d_0 = 12, R = 1, g = 3/2$):* Composing the half-norm driven protocol ($\Delta_b^{\mathrm{half}} := \frac{1}{8 b 2^b}$, bond norm $\le 1/2$, duration $T_b^{\mathrm{half}} = 2^b(4 b \Delta_b^{\mathrm{half}} + 2\Delta_{1,b}) < 0.65 < 1$, envelope $-\log(a_b^2) \le 8 b^2 + 130$) on a parallel rail alongside Rail 1 of Theorem 1 (Néel XX chain, bond norm $\le 1/2$) on sufficiently long chains gives a strictly nearest-neighbor ($R = 1, d_0 = 12$, total bond norm $\le 1$) driven chain satisfying, for **all** $t \ge 1$ and **all** $0 < \alpha < 1/2$,
    $$E_\alpha^{\mathrm{driven, FR}}(t) \ge \frac{1}{4100}\left(t + \frac{1}{\alpha}\right).$$
 
 **Proof.**
@@ -404,17 +406,19 @@ $$\log\!\left(\frac{1}{a_b^2}\right) - 8 b^2 \le 4.82 + b^2 - 2.45 b^2 + 21.23 b
 Substituting into the Rényi lower bound proves the first assertion of (1). Choosing $b = \lfloor \frac{(1-\alpha)\log 2}{16\alpha} \rfloor$ for $0 < \alpha \le 1/700$ gives $b \ge \frac{(1-\alpha)\log 2}{16\alpha} - 1$ and $8 b^2 \le \frac{(1-\alpha)^2(\log 2)^2}{32\alpha^2}$, so
 $$E_\alpha(\rho_A(1)) \ge \frac{(1-\alpha)(\log 2)^2}{32\alpha} - 2\log 2 - \frac{\log 5}{1-\alpha} - \frac{85\alpha}{1-\alpha} \ge \frac{0.01498}{\alpha} - 3.13 \ge \frac{0.0105}{\alpha} > \frac{1}{100\,\alpha}.$$
 
+At each interior site the two XX bonds contribute $1/2+1/2$ and the encoder adds at most $1/2$. These commute on their separate rails and the resulting incident strength bound is $3/2$. The combined bond norm is at most one. There is no time rescaling, so the coefficient $1/4100$ is unchanged.
+
 For (2), replacing $\Delta_b$ by $\Delta_b^{\mathrm{half}} = \frac{1}{8 b 2^b}$ replaces $4.04$ by $8.08$ (adding $8 b \log 2 \approx 5.55 b$), giving $\log(1/a_b^2) - 8 b^2 \le 4.82 + \frac{26.78^2}{4 \times 1.45} < 128.5 < 130$ for all $b \ge 1$ and $E_\alpha^{\text{Rail B}}(t) \ge \frac{1}{100\,\alpha}$ for $\alpha \le 1/700$. On the parallel qubit rail, Rail 1 of Theorem 1 on a finite chain of length $2L$ ($L \ge L_0(t)$ sufficiently large to preserve at least $99\%$ of the infinite-chain bound, with bond norm $\le 1/2$) gives $E_\alpha^{\text{Rail A}}(t) \ge 0.99 \cdot \frac{\log 2}{2} t$ for all $t \ge 1$. For $\alpha \le 1/700$, adding the two rails gives $E_\alpha(t) \ge 0.99 \frac{\log 2}{2} t + \frac{1}{100\,\alpha} > \frac{1}{4100}(t + 1/\alpha)$. For $\alpha \in (1/700, 1/2)$, Rail A alone gives $E_\alpha^{\text{Rail A}}(t) \ge 0.99 \frac{\log 2}{4} t + 0.99 \frac{\log 2}{4} \ge 0.99 \frac{\log 2}{4} t + \frac{0.99 \log 2}{2800\,\alpha} > \frac{1}{4100}(t + 1/\alpha)$ uniformly for all $t \ge 1$ and $0 < \alpha < 1/2$. $\square$
 
-### Corollary 6.1 (Unconditional Fixed-Time Separation: Interacting Driven vs Free-Fermion Finite-Range Chains)
+### Corollary 6.1 (fixed-time separation with pure Gaussian product inputs on the quadratic side)
 
-*At fixed evolution time $t = 1$ and as $\alpha \to 0^+$, every strictly finite-range quadratic fermionic 1D chain (static or arbitrarily driven) obeys $E_\alpha(1) = O\!\big(\frac{1}{\alpha\log(e + 1/\alpha)}\big)$ (Theorem 1), whereas strictly nearest-neighbor ($R = 1, d_0 = 6, g = 1$) interacting driven 1D chains achieve $E_\alpha(1) \ge \frac{1}{100\,\alpha}$ for all $\alpha \le 1/700$ (Theorem 4). Hence strictly finite-range interacting driving achieves an **unconditional $\Omega(\log(1/\alpha))$ asymptotic advantage** over all strictly finite-range quadratic fermionic dynamics.*
+For $t=1$ and $\alpha\to0^+$, the supremum over finite-range quadratic dynamics starting in pure Gaussian product states, with fixed range, mode count and rate bound, is $O(1/(\alpha\log(e+1/\alpha)))$ by Theorem 1. Nearest-neighbor interacting drives with $d_0=6$ and $g=1$ attain at least $1/(100\alpha)$ for $\alpha\le1/700$ on sufficiently long chains by Theorem 4(1). The ratio of the two suprema is thus $\Omega(\log(1/\alpha))$ in this comparison. Extending the quadratic argument to other inputs would require a different proof, as discussed in [review #1204](https://github.com/OpenRSI-Foundation/physics-commons/issues/1204).
 
 ---
 
 ## 7. Remaining Open Frontiers for Strictly Finite-Range 1D Chains
 
-Our Theorems 1–4 resolve the strictly finite-range quadratic-fermion problem, eliminate all polylogarithmic factors in fixed-time static and driven upper bounds, eliminate $\log(e+t)$ from long-time static upper bounds, and establish the first strictly nearest-neighbor interacting driven lower bound and separation. Two crisp, concrete questions remain open for general interacting strictly finite-range 1D chains:
+Our own Gaussian bounds leave the window $\alpha^{-1/2}<t<\alpha^{-1}$ unresolved. See [review #1204](https://github.com/OpenRSI-Foundation/physics-commons/issues/1204) for the reviewers’ independent proposal to close it. Theorems 2–3 remove the fixed-time logarithms, but retain logarithms for longer times. The nearest-neighbor driven order at fixed time follows from Mackay et al., Theorem 7 at $r=1$ and Lemmas 44–45. The following questions concern interacting chains.
 
 1. **Single $\log(1/\alpha)$ gap in fixed-$t$ static interacting chains:** Theorem 2 proves the log-free upper bound $E_\alpha^{\mathrm{static, FR}}(1) = O(1/\alpha)$, while Theorem 1(2) gives the strictly nearest-neighbor static lower bound $\Omega\!\big(\frac{1}{\alpha\log(e+1/\alpha)}\big)$. Closing this single logarithmic factor requires either: (a) a strictly finite-range interacting static construction beating free fermions at $t = 1$ (e.g., achieving $p_k \ge c^{-k}$ rather than factorial $(2k)^{-2k}$ decay in the entanglement spectrum), or (b) an interacting static BSR improvement giving $\Phi_{\mathrm{st}}(L) = O(\sqrt{L}/\log^{1/2} L)$ — note that in our Theorem 2 proof, the buffer cost $2 R (\log d_0) \ell$ and the commutator rank $s_Q \log(1 + N/s_Q) \asymp \frac{L}{\ell\log L} \cdot \log L = L/\ell$ balance at $\ell = \sqrt{L}$ precisely because $\log(N/s_Q)$ cancels the Poisson $1/\log L$.
 2. **The $1/\alpha$ vs $1/\alpha^2$ gap in fixed-$t$ driven interacting chains (the Nearest-Neighbor Bridge Obstruction):** Theorem 3 proves the log-free upper bound $E_\alpha^{\mathrm{driven, FR}}(1) = O(1/\alpha^2)$, whereas Theorem 4 achieves $\Omega(1/\alpha)$. Why does the parallel multi-block construction of `arXiv:2609.27497` Theorem 9 (which achieves $\Omega(1/\alpha^2)$ under **exponentially decaying** interactions $e^{-r}$) fail under strict finite range $R = 1$?
@@ -425,10 +429,11 @@ Our Theorems 1–4 resolve the strictly finite-range quadratic-fermion problem, 
 
 ## 8. Independent Verification and Verified Sources
 
-All algebraic identities, random time-dependent Majorana propagation tests, Cauchy–Binet/hook-length/RSK/AM–GM bounds, finite-chain Néel and domain-wall matrix checks, Poisson-inversion and total-degree matrix rank/error checks, all-regime $(t, \alpha)$ Rényi cutoffs, full-Hilbert-space unitary simulations for Theorem 4 ($b = 1, 2$), 60-digit quadratic envelopes ($b = 1..500$), and 240-digit Hankel benchmarks are independently verified in `verify_all.py` (with complete recorded output in `verification_output.txt`; all 6 suites pass with zero errors).
+The script checks identities and finite examples, including a regression from #1204 where the head of the analytic estimate divided by the target exceeds 8.4144 at $t=1000,\alpha=1/4,r_f=R=g_{\mathrm{off}}=1$. The head alone exceeds the former 16-point sample maximum. The argument for a uniform constant is analytic in §3. These tests do not verify an all-regime Lean milestone.
 
 ### Sources Used
 1. H. Mackay, D. Kim, T. V. Vu, and T. Kuwahara, *Optimal low-rank compression of quantum dynamics* (2026): https://arxiv.org/abs/2609.27497
 2. D. Toniolo and S. Bose, *The dynamical $\alpha$-Rényi entropies of local Hamiltonians grow at most linearly in time* (2024/2025): https://arxiv.org/abs/2408.00743
 3. D. Kim, Y. Kimura, H. Mackay, Y. Mitsuhashi, H. Nishikawa, C. Rubiliani, C. Shang, A. Ukai, and T. Kuwahara, *Spectral Small-Incremental-Entangling: Breaking Quasi-Polynomial Complexity Barriers in Long-Range Interacting Systems* (2025): https://arxiv.org/abs/2509.12014
 4. Physics Commons, PC-5540: https://openrsi.foundation/openrsi-physics/#commons/p/PC-5540
+5. Xinglang Zhang and Zhiqing Cui, [community review of the original solution](https://github.com/OpenRSI-Foundation/physics-commons/issues/1204).
