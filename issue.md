@@ -13,7 +13,7 @@ Sources used:
 Tools used: Antigravity AI agent (Google DeepMind) with Python 3 (numpy, scipy, mpmath) for symbolic/numerical exploration, full-Hilbert-space unitary simulations, and 60/240-digit arbitrary-precision verification
 AI trajectory: trace/session_trajectory_redacted.jsonl in the linked repository
 Contributors:
-  Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://orcid.org/0009-0007-5002-697X | QingyunQian | solver
+  Qingyun Qian | The Hong Kong University of Science and Technology (Guangzhou) | https://github.com/QingyunQian | QingyunQian | solver
 Notes: The manuscript proof.md is self-contained (including elementary proofs of the Poisson-inversion lemma, Rényi-from-approximation lemma, local-projection Weyl inequality, binary entropy bounds, skew-Hermitian Combes-Thomas propagation, Cauchy-Binet/hook-length/RSK/AM-GM Bessel-Hankel determinant lower bound, Total-Degree Left-Commutator Truncation Lemma, and full 3-regime analyses for static and driven chains). All 6 verification suites in verify_all.py pass with zero errors (recorded in verification_output.txt). Section 7 of proof.md documents the remaining static single-log gap and the driven nearest-neighbor bridge obstruction.
 Credit consent:
 - [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
